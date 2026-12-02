@@ -4,9 +4,9 @@ Static site for [howdyboot.com](https://howdyboot.com), served from the Vultr bo
 
 ## Content
 
-- Most page copy is loaded from the published Google Sheet "Howdy Boot Content".
-- The Past Performances intro is the `past_title` and `past_intro` rows on the Main Content tab. `past_intro` can be HTML (`<p>`, `<strong>`) or plain text with blank lines and `**bold**`.
-- Past performance photos are listed at runtime from the Google Drive folder "Howdy Boot – Past Performances photos" (including subfolders) by a small same-origin API at `/api/past-photos`. If the folder is empty or the API has no credentials, the gallery is hidden and only the intro text is shown.
+- Most page copy is loaded from the published Google Sheet "Howdy Boot Content". The sheet is the source of truth; the site does not hard-code section text except if the sheet fetch fails outright.
+- The Past Performances heading and intro come from the `past_title` and `past_intro` rows on the Main Content tab. Edit `past_intro` as plain text: blank lines between paragraphs, `**bold**` for bold.
+- Photos can be added on the Past Photos tab (one URL per row, optional caption). Google Drive share links and `lh3` / direct photo links both work. The site also lists images from the Google Drive folder "Howdy Boot – Past Performances photos" via `/api/past-photos` when that API has credentials. If there are no photos, the gallery is hidden.
 
 ## Deploy
 
