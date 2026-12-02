@@ -527,19 +527,31 @@
 
     .about-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
       margin-top: 1.2rem;
-      align-items: center;
+      align-items: stretch;
     }
-
     .about-gallery img {
       width: 100%;
       height: auto;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
+      display: block;
       border-radius: 14px;
       border: 1px solid rgba(0,0,0,0.08);
       box-shadow: 0 10px 18px rgba(0,0,0,0.08);
+      background: #f3e6e0;
+    }
+    .about-gallery-five img:last-child {
+      grid-column: 1 / -1;
+    }
+    @media (min-width: 700px) {
+      .about-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+      .about-gallery-five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .about-gallery-five img:last-child { grid-column: auto; }
+      .about-gallery-five img:nth-child(-n+3) { grid-column: span 2; }
+      .about-gallery-five img:nth-child(n+4) { grid-column: span 3; }
     }
 
     .past-intro {
@@ -968,13 +980,20 @@
               .split("|")
               .map(url => url.trim())
               .filter(Boolean)
-              .slice(0, attr === "about-gallery" ? 4 : undefined);
+              .map(url => toPhotoUrl(url))
+              .filter(Boolean)
+              .slice(0, attr === "about-gallery" ? 8 : undefined);
             el.innerHTML = "";
+            el.classList.toggle("about-gallery-five", attr === "about-gallery" && urls.length === 5);
             urls.forEach(url => {
               const img = document.createElement("img");
               img.src = url;
               img.alt = attr === "about-gallery" ? "About the Howdy Boot Line-Dancers" : "Howdy Boot Line-Dancers photo";
               img.loading = "lazy";
+              img.decoding = "async";
+              img.width = 4;
+              img.height = 3;
+              img.sizes = "(max-width: 699px) 50vw, 33vw";
               el.appendChild(img);
             });
             el.style.display = urls.length ? "grid" : "none";
