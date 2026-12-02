@@ -556,7 +556,7 @@
 
     .past-photo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.7rem;
       margin-top: 1.5rem;
     }
@@ -570,7 +570,7 @@
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid rgba(0,0,0,0.08);
-      background: #fff;
+      background: #f3e6e0;
       box-shadow: 0 8px 16px rgba(0,0,0,0.06);
       text-decoration: none;
     }
@@ -586,6 +586,8 @@
       aspect-ratio: 4 / 3;
       object-fit: cover;
       display: block;
+      background: #f3e6e0;
+      vertical-align: middle;
     }
 
     .past-photo-caption {
@@ -594,11 +596,26 @@
       font-size: 0.82rem;
       color: var(--muted);
       line-height: 1.35;
+      background: #fff;
+    }
+
+    .past-photos-more {
+      display: block;
+      margin: 1.1rem auto 0;
+    }
+    .past-photos-more[hidden] {
+      display: none;
     }
 
     @media (min-width: 640px) {
       .past-photo-grid {
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 960px) {
+      .past-photo-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
@@ -1087,16 +1104,45 @@
     }
 
     function photoKey(photo) {
-      return extractDriveId(photo.url || photo.id || "") || (photo.url || "").split("?")[0];
+      return extractDriveId(photo.url || photo.id || "") || (photo.url || photo.thumbUrl || "").split("?")[0];
+    }
+
+    function isProbablyFilename(value) {
+      const text = String(value || "").trim();
+      if (!text) return true;
+      if (/\.(heic|heif|jpe?g|png|gif|webp|tiff?|bmp|avif|mov|mp4)$/i.test(text)) return true;
+      if (/^IMG[_-]?\d+/i.test(text)) return true;
+      if (/^DSC[_-]?\d+/i.test(text)) return true;
+      if (/^FullSizeRender/i.test(text)) return true;
+      if (/^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}/.test(text)) return true;
+      return false;
+    }
+
+    function usableCaption(value) {
+      const text = String(value || "").trim();
+      if (!text || isProbablyFilename(text)) return "";
+      return text;
+    }
+
+    function drivePhotoUrls(photo) {
+      const id = photo.id || extractDriveId(photo.url || photo.thumbUrl || "") || "";
+      const apiBase = id ? (PAST_PHOTOS_API + "/" + encodeURIComponent(id)) : "";
+      const thumb = toPhotoUrl(photo.thumbUrl || (apiBase ? apiBase + "?size=thumb" : "") || photo.url || "");
+      const large = toPhotoUrl(photo.largeUrl || (apiBase ? apiBase + "?size=large" : "") || photo.url || thumb);
+      return { thumb: thumb, large: large || thumb, id: id };
     }
 
     function pushPhoto(list, seen, photo) {
-      const url = toPhotoUrl(photo.url || photo.id || "");
+      const fromApi = /^\/api\/past-photos\//i.test(photo.url || photo.thumbUrl || "") || photo.id;
+      const urls = fromApi ? drivePhotoUrls(photo) : null;
+      const url = urls ? urls.thumb : toPhotoUrl(photo.url || photo.id || "");
       if (!url) return;
       const item = {
         url: url,
-        name: photo.name || photo.caption || "Past performance photo",
-        id: photo.id || extractDriveId(url) || ""
+        thumbUrl: urls ? urls.thumb : url,
+        largeUrl: urls ? urls.large : url,
+        caption: usableCaption(photo.caption || ""),
+        id: (urls && urls.id) || photo.id || extractDriveId(url) || ""
       };
       const key = photoKey(item);
       if (key && seen.has(key)) return;
@@ -1126,7 +1172,7 @@
           dataRows.forEach(row => {
             const url = (row[urlIdx] || "").trim();
             const caption = capIdx >= 0 ? (row[capIdx] || "").trim() : "";
-            pushPhoto(photos, seen, { url: url, name: caption });
+            pushPhoto(photos, seen, { url: url, caption: caption });
           });
         }
       } catch (err) {
@@ -1143,7 +1189,7 @@
             rows.slice(1).forEach(row => {
               const title = titleIdx >= 0 ? (row[titleIdx] || "").trim() : "";
               (row[urlIdx] || "").split("|").forEach(part => {
-                pushPhoto(photos, seen, { url: part, name: title });
+                pushPhoto(photos, seen, { url: part, caption: title });
               });
             });
           }
@@ -1164,8 +1210,13 @@
         const data = await res.json();
         const list = Array.isArray(data) ? data : (data && data.photos) || [];
         list.forEach(photo => {
-          const url = photo.url || (photo.id ? PAST_PHOTOS_API + "/" + encodeURIComponent(photo.id) : "");
-          pushPhoto(photos, seen, { url: url, name: photo.name, id: photo.id });
+          pushPhoto(photos, seen, {
+            url: photo.thumbUrl || photo.url || "",
+            thumbUrl: photo.thumbUrl || "",
+            largeUrl: photo.largeUrl || "",
+            id: photo.id,
+            caption: ""
+          });
         });
       } catch (err) {
         console.error("Error loading Drive past performance photos:", err);
@@ -1180,6 +1231,8 @@
       const hideGrid = () => {
         grid.innerHTML = "";
         grid.hidden = true;
+        const moreBtn = document.getElementById("pastPhotosMore");
+        if (moreBtn) moreBtn.hidden = true;
       };
 
       try {
@@ -1191,32 +1244,67 @@
           return;
         }
 
-        grid.innerHTML = "";
-        usable.forEach((photo, index) => {
-          const url = photo.url;
-          const link = document.createElement("a");
-          link.href = url;
-          const name = photo.name || "Past performance photo";
-          link.setAttribute("aria-label", "View " + name);
-          const img = document.createElement("img");
-          img.src = url;
-          img.alt = name;
-          img.loading = "lazy";
-          img.decoding = "async";
-          link.addEventListener("click", event => {
-            event.preventDefault();
-            openPastLightbox(url, name);
+        const INITIAL_PHOTOS = 24;
+        const genericAlt = "Past performance photo";
+        let shown = 0;
+
+        const appendPhotos = (items) => {
+          items.forEach(photo => {
+            const thumb = photo.thumbUrl || photo.url;
+            const large = photo.largeUrl || photo.url;
+            const link = document.createElement("a");
+            link.href = large || thumb;
+            link.setAttribute("aria-label", "View past performance photo");
+            const img = document.createElement("img");
+            img.src = thumb;
+            img.alt = genericAlt;
+            img.width = 4;
+            img.height = 3;
+            img.loading = "lazy";
+            img.decoding = "async";
+            link.addEventListener("click", event => {
+              event.preventDefault();
+              openPastLightbox(large || thumb, genericAlt);
+            });
+            link.appendChild(img);
+            if (photo.caption) {
+              const cap = document.createElement("span");
+              cap.className = "past-photo-caption";
+              cap.textContent = photo.caption;
+              link.appendChild(cap);
+            }
+            grid.appendChild(link);
           });
-          link.appendChild(img);
-          if (photo.name && photo.name !== "Past performance photo") {
-            const cap = document.createElement("span");
-            cap.className = "past-photo-caption";
-            cap.textContent = photo.name;
-            link.appendChild(cap);
-          }
-          grid.appendChild(link);
-        });
+        };
+
+        grid.innerHTML = "";
+        appendPhotos(usable.slice(0, INITIAL_PHOTOS));
+        shown = Math.min(INITIAL_PHOTOS, usable.length);
         grid.hidden = false;
+
+        let moreBtn = document.getElementById("pastPhotosMore");
+        if (!moreBtn) {
+          moreBtn = document.createElement("button");
+          moreBtn.type = "button";
+          moreBtn.id = "pastPhotosMore";
+          moreBtn.className = "btn btn-secondary past-photos-more";
+          moreBtn.textContent = "Show more";
+          grid.insertAdjacentElement("afterend", moreBtn);
+        }
+        const updateMore = () => {
+          if (shown >= usable.length) {
+            moreBtn.hidden = true;
+          } else {
+            moreBtn.hidden = false;
+            moreBtn.textContent = "Show more (" + (usable.length - shown) + ")";
+          }
+        };
+        moreBtn.onclick = () => {
+          appendPhotos(usable.slice(shown));
+          shown = usable.length;
+          updateMore();
+        };
+        updateMore();
       } catch (err) {
         console.error("Error loading past performance photos:", err);
         hideGrid();
