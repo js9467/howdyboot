@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Howdy Boot Line-Dancers — Design Preview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" id="metaDescription" content="The Howdy Boot Line-Dancers is a volunteer kids line-dancing group spreading kindness at senior living communities and local events. Kids Kicking With Kindness." />
+  <link rel="canonical" href="https://www.howdyboot.com/preview/" />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Howdy Boot Line-Dancers" />
+  <meta property="og:title" id="ogTitle" content="The Howdy Boot Line-Dancers" />
+  <meta property="og:description" id="ogDescription" content="A volunteer kids line-dancing group spreading kindness at senior living communities and local events. Kids Kicking With Kindness." />
+  <meta property="og:url" content="https://www.howdyboot.com/preview/" />
+  <meta property="og:image" id="ogImage" content="https://www.howdyboot.com/images/og-share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="twTitle" content="The Howdy Boot Line-Dancers" />
+  <meta name="twitter:description" id="twDescription" content="A volunteer kids line-dancing group spreading kindness at senior living communities and local events. Kids Kicking With Kindness." />
+  <meta name="twitter:image" id="twImage" content="https://www.howdyboot.com/images/og-share.jpg" />
+
+  <link rel="icon" href="/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/images/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="/images/howdy-boot-logo-640.jpg?v=20261202c" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json" id="jsonld">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "The Howdy Boot Line-Dancers",
+        "alternateName": "Kids Kicking With Kindness",
+        "url": "https://www.howdyboot.com/",
+        "logo": "https://www.howdyboot.com/images/howdy-boot-logo.jpg",
+        "email": "dbcravath@gmail.com",
+        "telephone": "+1-240-338-2221",
+        "description": "A volunteer kids line-dancing group that performs at senior living communities and local events."
+      }
+    ]
+  }
+  </script>
+
+  <style>
+
+    :root {
+      --bg: #faf6f3;
+      --primary: #e85a8e;
+      --primary-dark: #aa2e5c;
+      --secondary: #e0892a;
+      --secondary-text: #8a3d00;
+      --accent-yellow: #ffc857;
+      --text: #3d2b35;
+      --muted: #5c4a4a;
+      --card: #ffffff;
+      --border: #f0ddd3;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-soft: 0 8px 24px rgba(233, 90, 142, 0.12);
+      --shadow-hover: 0 12px 32px rgba(233, 90, 142, 0.18);
+      --header-h: 64px;
+      --banner-h: 36px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + var(--banner-h) + 10px);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #fff8f4 0%, var(--bg) 100%);
+      color: var(--text);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    img { max-width: 100%; height: auto; }
+
+    a {
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    :focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 0.75rem;
+      top: -40px;
+      z-index: 100;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .skip-link:focus { top: calc(var(--banner-h) + 8px); }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    /* Preview notice — not part of the proposed live design, just so this isn't confused with production */
+    .preview-banner {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #3d2b35;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 0.45rem 1rem;
+      line-height: 1.35;
+    }
+    .preview-banner strong { color: #ffc857; }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: var(--banner-h);
+      z-index: 30;
+      background: rgba(255, 252, 250, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%) 1;
+      transition: box-shadow 0.2s ease, background 0.2s ease;
+    }
+    header.is-scrolled {
+      background: rgba(255, 252, 250, 0.98);
+      box-shadow: 0 6px 20px rgba(61, 43, 53, 0.10);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.55rem 1.25rem;
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+    .brand-link:hover { text-decoration: none; }
+
+    .brand-logo {
+      flex: 0 0 auto;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fff 0%, #fffaf7 100%);
+      box-shadow: 0 4px 14px rgba(233, 90, 142, 0.16);
+      padding: 0.2rem;
+      line-height: 0;
+    }
+    .brand-logo img {
+      display: block;
+      height: 52px;
+      width: auto;
+      max-width: min(240px, 62vw);
+    }
+
+    /* Name is already in the new banner logo; keep markup, hide the duplicate wordmark. */
+    .brand-name {
+      display: none;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15;
+    }
+    .brand-name-main {
+      font-family: "Baloo 2", cursive;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .brand-name-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--secondary-text);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nav-toggle:hover { background: rgba(233, 90, 142, 0.08); }
+    .nav-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    header.is-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    header.is-open .nav-toggle span:nth-child(2) { opacity: 0; }
+    header.is-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1 1 auto;
+      gap: 0.15rem;
+      flex-wrap: nowrap;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      border: 2px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-links a:hover {
+      background: linear-gradient(135deg, rgba(233, 90, 142, 0.10), rgba(247, 164, 77, 0.12));
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+    .nav-links a.is-active {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    @media (max-width: 1100px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0.25rem;
+        background: #fffefc;
+        padding: 0.6rem 0.85rem 1rem;
+        border-bottom: 3px solid transparent;
+        border-image: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%) 1;
+        box-shadow: 0 14px 28px rgba(61, 43, 53, 0.12);
+      }
+      header.is-open .nav-links { display: flex; }
+      .nav-links a {
+        width: 100%;
+        justify-content: flex-start;
+        min-height: 48px;
+        padding: 0.7rem 0.95rem;
+        font-size: 1.05rem;
+        border-radius: 12px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand-logo img { height: 48px; }
+      .brand-name-main { font-size: 0.95rem; }
+      .nav { padding-left: 0.85rem; padding-right: 0.75rem; }
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 2rem;
+      padding-top: 2rem;
+      align-items: center;
+    }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 1.4rem; padding-top: 1.4rem; }
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fff0f5 0%, #fff8f0 100%);
+      border: 2px solid rgba(247, 164, 77, 0.45);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--secondary-text);
+      margin-bottom: 0.8rem;
+    }
+    .hero-tagline:empty { display: none; }
+
+    .hero h1 {
+      font-family: "Baloo 2", cursive;
+      font-size: clamp(2.05rem, 5vw, 3rem);
+      margin: 0 0 0.35rem;
+      color: var(--primary-dark);
+      line-height: 1.15;
+    }
+    .hero-subtitle {
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--secondary-text);
+      margin-bottom: 0.7rem;
+    }
+    .hero-subtitle:empty { display: none; }
+    .hero p {
+      margin-top: 0.35rem;
+      max-width: 36rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.7rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(233, 90, 142, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      text-decoration: none;
+      background: linear-gradient(135deg, #ed6b9c 0%, #d94d84 100%);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(233, 90, 142, 0.25);
+    }
+
+    .hero-meta { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+    .hero-meta:empty { display: none; }
+
+    .hero-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      border: 2px solid rgba(247, 164, 77, 0.35);
+      box-shadow: 0 8px 28px rgba(233, 90, 142, 0.12);
+      padding: 1.45rem 1.5rem 1.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255, 240, 191, 0.8) 0, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(252, 214, 230, 0.85) 0, transparent 50%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .hero-card-inner { position: relative; z-index: 1; }
+    .hero-card-title {
+      font-family: "Baloo 2", cursive;
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+      color: var(--primary-dark);
+    }
+    .hero-card-line { font-size: 1rem; color: var(--muted); margin: 0.2rem 0; }
+    .hero-card-line:empty { display: none; }
+    .hero-card-tag {
+      margin-top: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(233,117,136,0.10);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .hero-card-tag:empty { display: none; }
+
+    /* Sections */
+    section { margin-top: 2.75rem; padding-top: 0.25rem; }
+
+    .section-heading {
+      font-family: "Baloo 2", cursive;
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      margin: 0 0 0.4rem;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+    .section-subtitle {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 38rem;
+      margin: 0 0 0.4rem;
+    }
+    .section-subtitle:empty { display: none; }
+
+    .card {
+      margin-top: 1rem;
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      padding: 1.4rem 1.35rem 1.55rem;
+    }
+    @media (min-width: 700px) {
+      .card { padding: 1.7rem 1.8rem 1.9rem; }
+    }
+    .card > p { margin-top: 0; }
+
+    .embed-wrapper {
+      margin-top: 0.95rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid #f0e0d6;
+      background: #fffdf9;
+    }
+    .embed-wrapper iframe {
+      width: 100%;
+      border: 0;
+      min-height: 420px;
+      display: block;
+    }
+    #calendarFrame { min-height: 520px; }
+    @media (min-width: 800px) {
+      #calendarFrame { min-height: 600px; }
+    }
+    .embed-wrapper.small iframe { min-height: 420px; }
+
+    .gallery-card { text-align: center; }
+    .small-note { margin-top: 0.5rem; font-size: 0.88rem; color: var(--muted); }
+
+    .about-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.2rem;
+      align-items: stretch;
+    }
+    .about-gallery img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.08);
+      background: #f3e6e0;
+    }
+    .about-gallery-five img:last-child {
+      grid-column: 1 / -1;
+    }
+    @media (min-width: 700px) {
+      .about-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+      .about-gallery-five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .about-gallery-five img:last-child { grid-column: auto; }
+      .about-gallery-five img:nth-child(-n+3) { grid-column: span 2; }
+      .about-gallery-five img:nth-child(n+4) { grid-column: span 3; }
+    }
+
+    .past-intro { display: grid; gap: 1rem; }
+    .past-intro p {
+      margin: 0;
+      color: var(--text);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .past-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-top: 1.4rem;
+    }
+    .past-photo-grid[hidden] { display: none; }
+    .past-photo-grid a {
+      display: block;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #f3e6e0;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+      text-decoration: none;
+      color: inherit;
+    }
+    .past-photo-grid a:hover {
+      text-decoration: none;
+      box-shadow: 0 10px 20px rgba(233, 90, 142, 0.16);
+      transform: translateY(-1px);
+    }
+    .past-photo-grid img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #f3e6e0;
+    }
+    .past-photo-caption {
+      display: block;
+      padding: 0.45rem 0.55rem 0.6rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.35;
+      background: #fff;
+    }
+    .past-photos-more {
+      display: block;
+      margin: 1.1rem auto 0;
+    }
+    .past-photos-more[hidden] { display: none; }
+    @media (min-width: 640px) {
+      .past-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    }
+    @media (min-width: 960px) {
+      .past-photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+
+    .past-videos-block {
+      margin-top: 1.6rem;
+    }
+    .past-videos-block[hidden] { display: none; }
+    .past-videos-heading {
+      font-family: "Baloo 2", "Nunito", system-ui, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin: 0 0 0.7rem;
+    }
+    .past-video-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    .past-video-grid video {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #2a1c22;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+    }
+    @media (min-width: 700px) {
+      .past-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    }
+
+    .past-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(30, 18, 24, 0.88);
+      padding: 1.25rem;
+    }
+    .past-lightbox[hidden] { display: none; }
+    .past-lightbox img {
+      max-width: min(1080px, 100%);
+      max-height: calc(100vh - 2.5rem);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+    }
+    .past-lightbox-close {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 2fr);
+      gap: 1.6rem;
+      align-items: flex-start;
+    }
+    @media (max-width: 800px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+    }
+    .contact-item { font-size: 1.02rem; }
+    .contact-item a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .contact-label {
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.15rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(242,179,92,0.5);
+      font-size: 0.85rem;
+      color: var(--secondary-text);
+      background: #fff7e8;
+      margin-bottom: 0.7rem;
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%) 1;
+      background: #fff7f2;
+      margin-top: 3rem;
+      padding: 1.6rem 1.25rem 2rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      padding-bottom: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.1rem 1.6rem;
+      text-align: left;
+    }
+    .footer-logo img {
+      display: block;
+      height: 48px;
+      width: auto;
+      border-radius: 8px;
+    }
+    .footer-copy { max-width: 36rem; }
+    .footer-copy strong {
+      display: block;
+      font-family: "Baloo 2", cursive;
+      font-size: 1.15rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .footer-copy p { margin: 0.25rem 0 0; }
+    .footer-contact { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; }
+    .footer-contact a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+    .footer-legal { margin-top: 0.45rem; font-size: 0.85rem; }
+
+    .nav-links a.nav-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      margin-left: 0.35rem;
+      box-shadow: 0 4px 12px rgba(233, 90, 142, 0.28);
+    }
+    .nav-links a.nav-cta:hover {
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ed6b9c 0%, #b83d68 100%);
+    }
+    @media (max-width: 1100px) {
+      .nav-links a.nav-cta { margin-left: 0; margin-top: 0.35rem; justify-content: center; }
+    }
+
+    .event-cards {
+      display: grid;
+      gap: 0.9rem;
+      margin: 1rem 0 1.2rem;
+    }
+    .event-card {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: 0.95rem;
+      align-items: start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .event-date {
+      background: linear-gradient(180deg, #fff0f5 0%, #fff8f0 100%);
+      border-radius: 12px;
+      text-align: center;
+      padding: 0.55rem 0.25rem 0.6rem;
+    }
+    .event-date .mon {
+      display: block;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .event-date .day {
+      display: block;
+      font-family: "Baloo 2", cursive;
+      font-size: 1.7rem;
+      line-height: 1.05;
+      color: var(--text);
+    }
+    .event-date .wkd {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .event-title {
+      font-family: "Baloo 2", cursive;
+      font-size: 1.2rem;
+      line-height: 1.2;
+      margin: 0 0 0.25rem;
+      color: var(--text);
+    }
+    .event-meta {
+      margin: 0.1rem 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .event-desc { margin: 0.4rem 0 0; }
+    .events-empty {
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      margin: 1rem 0;
+    }
+    .events-empty[hidden], .event-cards[hidden] { display: none; }
+    .calendar-details {
+      margin: 0.6rem 0 0;
+      border-top: 1px solid var(--border);
+      padding-top: 0.6rem;
+    }
+    .calendar-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary-dark);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    .calendar-details summary::-webkit-details-marker { display: none; }
+    .calendar-details summary::after { content: " ▾"; }
+    .hero-actions { min-height: 52px; }
+    .hero-card { min-height: 8.5rem; }
+    .hero h1 { color: var(--primary-dark); }
+
+    /* leftover unused past-event card styles kept harmless */
+    .past-events-grid, .past-event-card, .event-gallery, .past-event-actions { }
+  </style>
+</head>
+
+<body>
+
+  <div class="preview-banner" role="note">This is a <strong>design preview</strong> only. The live Howdy Boot website has not been changed.</div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <a href="#top" class="brand-link">
+          <div class="brand-logo">
+            <img src="/images/howdy-boot-logo-640.jpg?v=20261202c" alt="The Howdy Boot Line-Dancers logo" width="129" height="52" />
+          </div>
+          <span class="brand-name">
+            <span class="brand-name-main">Howdy Boot</span>
+            <span class="brand-name-sub">Line-Dancers</span>
+          </span>
+        </a>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="siteNav">
+        <a href="#about">About</a>
+        <a href="#schedule">Events</a>
+        <a href="#past-events">Past Performances</a>
+        <a href="#info">Notes from DD</a>
+        <a href="#contact" class="nav-cta">Request a visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div>
+        <div class="hero-tagline" data-content-key="hero_tagline" hidden></div>
+
+        <h1 data-content-key="hero_title">The Howdy Boot Line-Dancers</h1>
+
+        <div class="hero-subtitle" data-content-key="hero_subtitle">“Kids Kicking With Kindness”</div>
+
+        <p data-content-key="hero_paragraph">The Howdy Boot Line-Dancers is a fun, volunteer, kids line-dancing group that learns up-beat dances then performs at senior living facilities and community events.</p>
+
+        <div class="hero-actions">
+          <a href="#schedule" class="btn btn-primary" data-content-key="hero_cta_primary">See Events &amp; Calendar</a>
+          <a href="#contact" class="btn btn-secondary" data-content-key="hero_cta_secondary">Request a Visit</a>
+        </div>
+
+        <div class="hero-meta" data-content-key="hero_meta" hidden></div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <div class="hero-card-title" data-content-key="hero_card_title">A little kindness in every kick.</div>
+          <p class="hero-card-line" data-content-key="hero_card_line1">Dancers learn fun line dances and visit senior living communities, community events, and local programs to dance and spread smiles and music!</p>
+          <p class="hero-card-line" data-content-key="hero_card_line2" hidden></p>
+          <p class="hero-card-line" data-content-key="hero_card_line3" hidden></p>
+          <div class="hero-card-tag" data-content-key="hero_card_tag">🤠 “Kids Kicking with Kindness”</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="section-heading" data-content-key="about_title">About the Group</h2>
+      <p class="section-subtitle" data-content-key="about_subtitle">A simple idea: teach kids a few fun line dances, then go brighten someone else’s day.</p>
+
+      <div class="card">
+        <p data-content-key="about_paragraph1">The Howdy Boot Line-Dancers are a lively new volunteer group of young performers spreading joy through country line dancing performances that include interactive dancing and activities!</p>
+        <p data-content-key="about_paragraph2">The Howdy Boot Line-Dancers look forward to continuing to share their dancing hearts with many more audiences in the future!</p>
+        <p data-content-key="about_paragraph3">Happy Feet! Kind Hearts! Dancing makes the world a little brighter!</p>
+
+        <div class="about-gallery about-gallery-five" data-content-key="about_gallery" data-content-attr="about-gallery">
+          <img src="/images/about/IMG_1774-800.jpg" srcset="/images/about/IMG_1774-800.jpg 800w, /images/about/IMG_1774.jpg 1320w" sizes="(max-width: 699px) 50vw, 33vw" alt="About the Howdy Boot Line-Dancers" width="766" height="800" loading="lazy" decoding="async" />
+          <img src="/images/about/IMG_1775-800.jpg" srcset="/images/about/IMG_1775-800.jpg 800w, /images/about/IMG_1775.jpg 1320w" sizes="(max-width: 699px) 50vw, 33vw" alt="About the Howdy Boot Line-Dancers" width="800" height="463" loading="lazy" decoding="async" />
+          <img src="/images/about/IMG_1776-800.jpg" srcset="/images/about/IMG_1776-800.jpg 800w, /images/about/IMG_1776.jpg 1320w" sizes="(max-width: 699px) 50vw, 33vw" alt="About the Howdy Boot Line-Dancers" width="711" height="800" loading="lazy" decoding="async" />
+          <img src="/images/about/IMG_1778-800.jpg" srcset="/images/about/IMG_1778-800.jpg 800w, /images/about/IMG_1778.jpg 1320w" sizes="(max-width: 699px) 50vw, 33vw" alt="About the Howdy Boot Line-Dancers" width="800" height="589" loading="lazy" decoding="async" />
+          <img src="/images/about/IMG_1779-800.jpg" srcset="/images/about/IMG_1779-800.jpg 800w, /images/about/IMG_1779.jpg 1320w" sizes="(max-width: 699px) 50vw, 33vw" alt="About the Howdy Boot Line-Dancers" width="800" height="572" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE / CALENDAR -->
+    <section id="schedule">
+      <h2 class="section-heading" data-content-key="schedule_title">Events</h2>
+      <p class="section-subtitle" data-content-key="schedule_subtitle">Upcoming performances and practices. Past dates drop off on their own.</p>
+
+      <div class="card">
+        <p data-content-key="schedule_intro">Because the group is volunteer-based, times and locations can change with seasons and school schedules. The list below shows what is coming up next.</p>
+
+        <div id="upcomingEvents" class="event-cards" hidden></div>
+        <p id="eventsEmpty" class="events-empty" data-content-key="events_empty">No upcoming performances are on the calendar right now. Check back soon, or request a visit and we will be in touch.</p>
+
+        <details class="calendar-details" id="calendarDetails">
+          <summary>View the full calendar</summary>
+          <div class="embed-wrapper">
+            <iframe id="calendarFrame" title="Howdy Boot Calendar"></iframe>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- PAST PERFORMANCES -->
+    <section id="past-events">
+      <h2 class="section-heading" data-content-key="past_title">Past Performances</h2>
+
+      <div class="card">
+        <div id="pastIntro" class="past-intro" data-content-key="past_intro" data-content-attr="rich-text"></div>
+        <div id="pastPhotos" class="past-photo-grid" hidden></div>
+        <div id="pastVideosBlock" class="past-videos-block" hidden>
+          <h3 class="past-videos-heading">Videos</h3>
+          <div id="pastVideos" class="past-video-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="pastLightbox" class="past-lightbox" hidden>
+      <button type="button" class="past-lightbox-close" id="pastLightboxClose" aria-label="Close photo">&times;</button>
+      <img id="pastLightboxImg" alt="Past performance photo" />
+    </div>
+
+  
+
+    <!-- INFO SHEET / DOC -->
+    <section id="info">
+      <h2 class="section-heading" data-content-key="info_title">Notes from DD</h2>
+      <p class="section-subtitle" data-content-key="info_subtitle">Here we will find notes, tid-bits, and updates from DD (The Instructor).</p>
+
+      <div class="card">
+        <p data-content-key="info_intro" hidden></p>
+
+        <div class="embed-wrapper">
+          <!-- This iframe is filled with your Google Doc URL via JS so it always pulls fresh content -->
+          <iframe id="docFrame" title="Howdy Boot Info Sheet"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT + REQUEST FORM -->
+    <section id="contact">
+      <h2 class="section-heading" data-content-key="contact_title">Contact &amp; Request a Visit</h2>
+      <p class="section-subtitle" data-content-key="contact_intro">Use the details below to reach the volunteer instructor, or fill out the form to request a visit from the Howdy Boot Line-Dancers.</p>
+
+      <div class="card contact-grid">
+        <!-- Contact info (Sheet-driven) -->
+        <div>
+          <div class="pill" data-content-key="contact_pill">
+          
+          </div>
+
+          <p data-content-key="contact_paragraph1">
+            
+          </p>
+          <p data-content-key="contact_paragraph2">
+            
+          </p>
+
+          <div class="contact-item" style="margin-top:0.8rem;">
+            <div class="contact-label" data-content-key="contact_email_label">Email</div>
+            <a
+              href="mailto:dbcravath@gmail.com"
+              data-content-key="contact_email_value"
+              data-content-attr="href-text-email"
+            >
+              dbcravath@gmail.com
+            </a>
+          </div>
+
+          <div class="contact-item" style="margin-top:0.8rem;">
+            <div class="contact-label" data-content-key="contact_phone_label">Phone / Text</div>
+            <a
+              href="tel:+12403382221"
+              data-content-key="contact_phone_value"
+              data-content-attr="href-text-tel"
+            >
+              (240) 338-2221
+            </a>
+          </div>
+        </div>
+
+        <!-- Request form -->
+        <div>
+          <div class="contact-label" data-content-key="request_form_label"></div>
+          <div class="small-note" data-content-key="request_form_intro">
+        
+          </div>
+
+          <div class="embed-wrapper small" style="margin-top:0.7rem;">
+            <iframe
+              id="requestFormFrame"
+              title="Request the Howdy Boot Line-Dancers"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page footer-inner">
+      <a href="#top" class="footer-logo">
+        <img src="/images/howdy-boot-logo-640.jpg?v=20261202c" alt="The Howdy Boot Line-Dancers logo" width="118" height="48" />
+      </a>
+      <div class="footer-copy">
+        <strong>The Howdy Boot Line-Dancers</strong>
+        <p data-content-key="footer_text">A volunteer group of “Kids Kicking with Kindness.”</p>
+        <p class="footer-contact">
+          <a href="mailto:dbcravath@gmail.com" id="footerEmail">dbcravath@gmail.com</a>
+          <a href="tel:+12403382221" id="footerPhone">(240) 338-2221</a>
+          <span id="footerSocial"></span>
+        </p>
+        <p class="footer-legal">© <span id="year"></span> The Howdy Boot Line-Dancers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- CONFIG: Google URLs ----------
+    // Main Content tab (key/value pairs for text content and about_gallery)
+    const SHEET_CSV_URL =
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEzDs7LVp6yxuIwme97jEC9akDHKNlmaiH3fmyWMkqlay-CjDa84ElNe0QPUD1LVmuBm4hHGGGlnnF/pub?gid=485438465&single=true&output=csv";
+
+    const DOC_BASE_URL =
+      "https://docs.google.com/document/d/e/2PACX-1vSNt_ilcXbHngA8w2L-T0JfaXIp5daI2EERM9YTFvM5x99z2mPXed7bci2X0aZsViCZAhACFt2rN7cj/pub?embedded=true";
+
+    // Same-origin API that lists images from the shared Google Drive folder
+    // "Howdy Boot – Past Performances photos" (including subfolders).
+    const PAST_PHOTOS_API = "/api/past-photos";
+
+    // Past Photos tab (headers: url,caption) — one photo link per row, easy to edit.
+    const PAST_PHOTOS_CSV_URL =
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEzDs7LVp6yxuIwme97jEC9akDHKNlmaiH3fmyWMkqlay-CjDa84ElNe0QPUD1LVmuBm4hHGGGlnnF/pub?gid=2120919232&single=true&output=csv";
+
+    // Past Events tab, if photo_urls are added back later (pipe-separated links).
+    const PAST_EVENTS_CSV_URL =
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEzDs7LVp6yxuIwme97jEC9akDHKNlmaiH3fmyWMkqlay-CjDa84ElNe0QPUD1LVmuBm4hHGGGlnnF/pub?gid=0&single=true&output=csv";
+
+    // Shown only when the Main Content sheet cannot be fetched at all.
+    const PAST_SECTION_FALLBACK = {
+      past_title: "Past Performances",
+      past_intro: "The Howdy Boot Line-Dancers have kicked up their boots at **13 shows and counting!** With line dances, silly jokes, and a chair dance the audience can join, our young dancers bring “Kids Kicking With Kindness” to life.\n\nWe’ve performed at Calyx Living of Wakefield, Brookdale Wake Forest, The Lodge at Wake Forest, Cadence at Wake Forest, The Willows at Raleigh, and Oaks Retirement Resort of Raleigh. We’ve loved seeing familiar faces on return visits to a couple of these communities.\n\nWe’ve also danced at the **Wake Forest Cares Holiday Kickoff** in downtown Wake Forest two years in a row.\n\nEnjoy a few of our favorite moments in the photos below!"
+    };
+
+    // Calendar in agenda/schedule mode instead of month
+    const CAL_BASE_URL =
+      "https://calendar.google.com/calendar/embed?src=453b90c61605e8533f9997458c308e04805aeb36294e4fbe58824119e2eaaba7%40group.calendar.google.com&ctz=America%2FNew_York&mode=AGENDA";
+
+    // Google Form embed (use embedded=true)
+    const FORM_BASE_URL =
+      "https://docs.google.com/forms/d/e/1FAIpQLSfIEhMDw1UAejuJvxk04doL1fdBz2dh9MYMFGbkrNpr0n2yfQ/viewform?embedded=true";
+
+    // Same-origin proxy of the public calendar ICS so past dates can be filtered in event cards.
+    const CAL_ICS_URL = "/api/upcoming-events.ics";
+
+    const DEFAULT_META_DESCRIPTION = "The Howdy Boot Line-Dancers is a volunteer kids line-dancing group spreading kindness at senior living communities and local events. Kids Kicking With Kindness.";
+    const DEFAULT_EVENTS_EMPTY = "No upcoming performances are on the calendar right now. Check back soon, or request a visit and we will be in touch.";
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Load Doc, Calendar, and Form with cache-busting for browser caches
+    function loadEmbeds() {
+      const cacheBust = Date.now();
+      const docFrame = document.getElementById("docFrame");
+      const calFrame = document.getElementById("calendarFrame");
+      const formFrame = document.getElementById("requestFormFrame");
+
+      if (docFrame) {
+        docFrame.src = DOC_BASE_URL + "&cb=" + cacheBust;   // Google Doc
+      }
+      if (calFrame) {
+        calFrame.src = CAL_BASE_URL + "&cb=" + cacheBust;   // Google Calendar (agenda view)
+      }
+      if (formFrame) {
+        formFrame.src = FORM_BASE_URL + "&cb=" + cacheBust; // Google Form
+      }
+    }
+
+    // Load text content from Google Sheet (including contact info)
+    function cacheBust(url) {
+      if (!url) return url;
+      return url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
+    }
+
+    function isSheetKey(key) {
+      const k = (key || "").trim();
+      if (!k || k.toLowerCase() === "key") return false;
+      if (k.startsWith("_") || k.endsWith("_help")) return false;
+      return true;
+    }
+
+    function decodeSheetText(value) {
+      let s = String(value == null ? "" : value);
+      s = s.replace(/&amp;amp;/g, "&amp;");
+      return s;
+    }
+
+    function aboutImageSources(url) {
+      const match = String(url).match(/^(https?:\/\/[^\/]+\/images\/about\/)(IMG_\d+)(\.jpe?g)(\?.*)?$/i);
+      if (!match) return { src: url, srcset: "" };
+      const mid = match[1] + match[2] + "-800.jpg" + (match[4] || "");
+      return { src: url, srcset: mid + " 800w, " + url + " 1320w" };
+    }
+
+    function hideEmptyContent() {
+      document.querySelectorAll(".hero-tagline, .hero-meta, .hero-card-line, .hero-card-tag, .section-subtitle, .pill, [data-content-key='info_intro']").forEach(el => {
+        const empty = !el.textContent.trim();
+        el.hidden = empty;
+        if (empty) el.style.display = "none";
+        else el.style.removeProperty("display");
+      });
+    }
+
+    function applyMetaAndExtras(contentMap) {
+      const title = (contentMap.meta_title || contentMap.hero_title || "The Howdy Boot Line-Dancers").trim();
+      document.title = title + " — Design Preview";
+      const desc = (contentMap.meta_description || DEFAULT_META_DESCRIPTION).trim();
+      const ogImg = (contentMap.og_image || "https://www.howdyboot.com/images/og-share.jpg").trim();
+      const set = (id, attr, val) => { const n = document.getElementById(id); if (n) n.setAttribute(attr, val); };
+      set("metaDescription", "content", desc);
+      set("ogTitle", "content", title);
+      set("ogDescription", "content", desc);
+      set("ogImage", "content", ogImg);
+      set("twTitle", "content", title);
+      set("twDescription", "content", desc);
+      set("twImage", "content", ogImg);
+
+      const email = (contentMap.contact_email_value || "").trim();
+      const phone = (contentMap.contact_phone_value || "").trim();
+      const footerEmail = document.getElementById("footerEmail");
+      const footerPhone = document.getElementById("footerPhone");
+      if (footerEmail && email) {
+        footerEmail.textContent = email;
+        footerEmail.setAttribute("href", "mailto:" + email);
+      }
+      if (footerPhone && phone) {
+        footerPhone.textContent = phone;
+        footerPhone.setAttribute("href", "tel:" + phone.replace(/[^0-9+]/g, ""));
+      }
+      const social = document.getElementById("footerSocial");
+      if (social) {
+        social.innerHTML = "";
+        [["social_facebook", "Facebook"], ["social_instagram", "Instagram"]].forEach(([key, label]) => {
+          const href = (contentMap[key] || "").trim();
+          if (!href) return;
+          const a = document.createElement("a");
+          a.href = href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = label;
+          social.appendChild(a);
+        });
+      }
+    }
+
+    function applySheetContent(contentMap) {
+        document.querySelectorAll("[data-content-key]").forEach(el => {
+          const key = el.getAttribute("data-content-key");
+          if (!contentMap[key]) return;
+          const value = contentMap[key];
+          const attr = el.getAttribute("data-content-attr");
+
+          if (attr === "href-text-email") {
+            el.textContent = value;
+            el.setAttribute("href", "mailto:" + value);
+          } else if (attr === "href-text-tel") {
+            el.textContent = value;
+            const digits = value.replace(/[^0-9+]/g, "");
+            el.setAttribute("href", "tel:" + digits);
+          } else if (attr === "photo-gallery" || attr === "about-gallery") {
+            const urls = value
+              .split("|")
+              .map(url => url.trim())
+              .filter(Boolean)
+              .map(url => toPhotoUrl(url))
+              .filter(Boolean)
+              .slice(0, attr === "about-gallery" ? 8 : undefined);
+            el.innerHTML = "";
+            el.classList.toggle("about-gallery-five", attr === "about-gallery" && urls.length === 5);
+            urls.forEach(url => {
+              const img = document.createElement("img");
+              const sources = aboutImageSources(url);
+              img.src = sources.src;
+              if (sources.srcset) img.srcset = sources.srcset;
+              img.alt = attr === "about-gallery" ? "About the Howdy Boot Line-Dancers" : "Howdy Boot Line-Dancers photo";
+              img.loading = "lazy";
+              img.decoding = "async";
+              img.width = 4;
+              img.height = 3;
+              img.sizes = "(max-width: 699px) 50vw, 33vw";
+              el.appendChild(img);
+            });
+            el.style.display = urls.length ? "grid" : "none";
+          } else if (attr === "rich-text") {
+            el.innerHTML = renderRichText(value);
+          } else {
+            el.innerHTML = decodeSheetText(value);
+          }
+        });
+        applyMetaAndExtras(contentMap);
+        hideEmptyContent();
+    }
+
+    async function loadSheetContent() {
+      if (!SHEET_CSV_URL) return;
+
+      try {
+        const res = await fetch(cacheBust(SHEET_CSV_URL));
+        if (!res.ok) throw new Error("Failed to fetch sheet");
+        const csvText = await res.text();
+
+        const rows = parseCsv(csvText);
+        const contentMap = {};
+
+        rows.forEach(row => {
+          if (row.length >= 2) {
+            const key = row[0].trim();
+            const value = row[1].trim();
+            if (isSheetKey(key)) {
+              contentMap[key] = value;
+            }
+          }
+        });
+
+        applySheetContent(contentMap);
+      } catch (err) {
+        console.error("Error loading sheet content:", err);
+        applySheetContent(PAST_SECTION_FALLBACK);
+      }
+    }
+
+    function escapeHtml(value) {
+      return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderRichText(value) {
+      const trimmed = (value || "").trim();
+      if (!trimmed) return "";
+      if (/<[a-z][\s\S]*>/i.test(trimmed)) return trimmed;
+      return trimmed
+        .split(/\n\s*\n/)
+        .map(part => part.trim())
+        .filter(Boolean)
+        .map(part => "<p>" + escapeHtml(part).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>") + "</p>")
+        .join("");
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let current = [];
+      let value = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === "\"") {
+          if (inQuotes && next === "\"") {
+            value += "\"";
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === "," && !inQuotes) {
+          current.push(value);
+          value = "";
+        } else if ((char === "\n" || char === "\r") && !inQuotes) {
+          if (value.length || current.length) {
+            current.push(value);
+            rows.push(current);
+            current = [];
+            value = "";
+          }
+        } else {
+          value += char;
+        }
+      }
+
+      if (value.length || current.length) {
+        current.push(value);
+        rows.push(current);
+      }
+
+      return rows;
+    }
+
+    function extractDriveId(value) {
+      if (!value) return "";
+      const text = String(value).trim();
+      const patterns = [
+        /\/file\/d\/([A-Za-z0-9_-]+)/,
+        /\/open\?id=([A-Za-z0-9_-]+)/,
+        /[?&]id=([A-Za-z0-9_-]+)/,
+        /\/d\/([A-Za-z0-9_-]+)/,
+        /lh3\.googleusercontent\.com\/d\/([A-Za-z0-9_-]+)/
+      ];
+      for (let i = 0; i < patterns.length; i++) {
+        const match = text.match(patterns[i]);
+        if (match) return match[1];
+      }
+      if (/^[A-Za-z0-9_-]{20,}$/.test(text)) return text;
+      return "";
+    }
+
+    function toPhotoUrl(value) {
+      const raw = (value || "").trim();
+      if (!raw) return "";
+      if (/^https?:\/\//i.test(raw) && /googleusercontent\.com/i.test(raw)) return raw;
+      if (/^\/api\/past-photos\//i.test(raw)) return raw;
+      const id = extractDriveId(raw);
+      if (id) return "https://lh3.googleusercontent.com/d/" + id + "=w1600";
+      if (/^https?:\/\//i.test(raw)) return raw;
+      return "";
+    }
+
+    function photoKey(photo) {
+      return extractDriveId(photo.url || photo.id || "") || (photo.url || photo.thumbUrl || "").split("?")[0];
+    }
+
+    function isProbablyFilename(value) {
+      const text = String(value || "").trim();
+      if (!text) return true;
+      if (/\.(heic|heif|jpe?g|png|gif|webp|tiff?|bmp|avif|mov|mp4)$/i.test(text)) return true;
+      if (/^IMG[_-]?\d+/i.test(text)) return true;
+      if (/^DSC[_-]?\d+/i.test(text)) return true;
+      if (/^FullSizeRender/i.test(text)) return true;
+      if (/^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}/.test(text)) return true;
+      return false;
+    }
+
+    function usableCaption(value) {
+      const text = String(value || "").trim();
+      if (!text || isProbablyFilename(text)) return "";
+      return text;
+    }
+
+    function drivePhotoUrls(photo) {
+      const id = photo.id || extractDriveId(photo.url || photo.thumbUrl || "") || "";
+      const apiBase = id ? (PAST_PHOTOS_API + "/" + encodeURIComponent(id)) : "";
+      const thumb = toPhotoUrl(photo.thumbUrl || (apiBase ? apiBase + "?size=thumb" : "") || photo.url || "");
+      const large = toPhotoUrl(photo.largeUrl || (apiBase ? apiBase + "?size=large" : "") || photo.url || thumb);
+      return { thumb: thumb, large: large || thumb, id: id };
+    }
+
+    function pushPhoto(list, seen, photo) {
+      const fromApi = /^\/api\/past-photos\//i.test(photo.url || photo.thumbUrl || "") || photo.id;
+      const urls = fromApi ? drivePhotoUrls(photo) : null;
+      const url = urls ? urls.thumb : toPhotoUrl(photo.url || photo.id || "");
+      if (!url) return;
+      const item = {
+        url: url,
+        thumbUrl: urls ? urls.thumb : url,
+        largeUrl: urls ? urls.large : url,
+        caption: usableCaption(photo.caption || ""),
+        id: (urls && urls.id) || photo.id || extractDriveId(url) || ""
+      };
+      const key = photoKey(item);
+      if (key && seen.has(key)) return;
+      if (key) seen.add(key);
+      list.push(item);
+    }
+
+
+    async function fetchCsv(url) {
+      if (!url || url.indexOf("PAST_PHOTOS_GID") >= 0) return [];
+      const res = await fetch(cacheBust(url));
+      if (!res.ok) throw new Error("Failed to fetch " + url);
+      return parseCsv(await res.text()).filter(row => row.some(cell => (cell || "").trim()));
+    }
+
+    async function loadSheetPastPhotos() {
+      const photos = [];
+      const seen = new Set();
+
+      try {
+        const rows = await fetchCsv(PAST_PHOTOS_CSV_URL);
+        if (rows.length) {
+          const headers = rows[0].map(h => h.trim().toLowerCase());
+          const looksLikeHeader = headers.some(h => /^(url|link|photo|image|caption|title)$/.test(h));
+          const dataRows = looksLikeHeader ? rows.slice(1) : rows;
+          const urlIdx = Math.max(0, headers.findIndex(h => /^(url|link|photo|image|photo_url)$/.test(h)));
+          const capIdx = headers.findIndex(h => /^(caption|title|name|alt)$/.test(h));
+          dataRows.forEach(row => {
+            const url = (row[urlIdx] || "").trim();
+            const caption = capIdx >= 0 ? (row[capIdx] || "").trim() : "";
+            pushPhoto(photos, seen, { url: url, caption: caption });
+          });
+        }
+      } catch (err) {
+        console.error("Error loading Past Photos sheet:", err);
+      }
+
+      try {
+        const rows = await fetchCsv(PAST_EVENTS_CSV_URL);
+        if (rows.length) {
+          const headers = rows[0].map(h => h.trim().toLowerCase());
+          const urlIdx = headers.findIndex(h => h === "photo_urls" || h === "photo_url");
+          const titleIdx = headers.findIndex(h => h === "title");
+          if (urlIdx >= 0) {
+            rows.slice(1).forEach(row => {
+              const title = titleIdx >= 0 ? (row[titleIdx] || "").trim() : "";
+              (row[urlIdx] || "").split("|").forEach(part => {
+                pushPhoto(photos, seen, { url: part, caption: title });
+              });
+            });
+          }
+        }
+      } catch (err) {
+        console.error("Error loading Past Events photos:", err);
+      }
+
+      return { photos, seen };
+    }
+
+    async function loadDrivePastPhotos(seen) {
+      const photos = [];
+      const videos = [];
+      if (!PAST_PHOTOS_API) return { photos: photos, videos: videos };
+      try {
+        const res = await fetch(PAST_PHOTOS_API, { cache: "no-store" });
+        if (!res.ok) return { photos: photos, videos: videos };
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data && data.photos) || [];
+        list.forEach(photo => {
+          pushPhoto(photos, seen, {
+            url: photo.thumbUrl || photo.url || "",
+            thumbUrl: photo.thumbUrl || "",
+            largeUrl: photo.largeUrl || "",
+            id: photo.id,
+            caption: ""
+          });
+        });
+        (data && data.videos ? data.videos : []).forEach(video => {
+          const url = video.url || (video.id ? "/api/past-videos/" + encodeURIComponent(video.id) : "");
+          if (!url) return;
+          videos.push({
+            url: url,
+            posterUrl: video.posterUrl || "",
+            id: video.id || ""
+          });
+        });
+      } catch (err) {
+        console.error("Error loading Drive past performance photos:", err);
+      }
+      return { photos: photos, videos: videos };
+    }
+
+
+    function renderPastVideos(videos) {
+      const block = document.getElementById("pastVideosBlock");
+      const grid = document.getElementById("pastVideos");
+      if (!block || !grid) return;
+      grid.innerHTML = "";
+      if (!videos || !videos.length) {
+        block.hidden = true;
+        return;
+      }
+      videos.forEach(video => {
+        const el = document.createElement("video");
+        el.controls = true;
+        el.preload = "none";
+        el.playsInline = true;
+        el.setAttribute("playsinline", "");
+        el.setAttribute("webkit-playsinline", "");
+        el.setAttribute("controlslist", "nodownload");
+        if (video.posterUrl) el.poster = video.posterUrl;
+        el.src = video.url;
+        el.setAttribute("aria-label", "Past performance video");
+        grid.appendChild(el);
+      });
+      block.hidden = false;
+    }
+
+    async function loadPastPhotos() {
+      const grid = document.getElementById("pastPhotos");
+      if (!grid) return;
+
+      const hideGrid = () => {
+        grid.innerHTML = "";
+        grid.hidden = true;
+        const moreBtn = document.getElementById("pastPhotosMore");
+        if (moreBtn) moreBtn.hidden = true;
+      };
+
+
+      try {
+        const fromSheet = await loadSheetPastPhotos();
+        const fromDrive = await loadDrivePastPhotos(fromSheet.seen);
+        const usable = fromSheet.photos.concat(fromDrive.photos || fromDrive);
+        renderPastVideos(fromDrive.videos || []);
+        if (!usable.length) {
+          hideGrid();
+          return;
+        }
+
+        const INITIAL_PHOTOS = 24;
+        const genericAlt = "Past performance photo";
+        let shown = 0;
+
+        const appendPhotos = (items) => {
+          items.forEach(photo => {
+            const thumb = photo.thumbUrl || photo.url;
+            const large = photo.largeUrl || photo.url;
+            const link = document.createElement("a");
+            link.href = large || thumb;
+            link.setAttribute("aria-label", "View past performance photo");
+            const img = document.createElement("img");
+            img.src = thumb;
+            img.alt = genericAlt;
+            img.width = 4;
+            img.height = 3;
+            img.loading = "lazy";
+            img.decoding = "async";
+            link.addEventListener("click", event => {
+              event.preventDefault();
+              openPastLightbox(large || thumb, genericAlt);
+            });
+            link.appendChild(img);
+            if (photo.caption) {
+              const cap = document.createElement("span");
+              cap.className = "past-photo-caption";
+              cap.textContent = photo.caption;
+              link.appendChild(cap);
+            }
+            grid.appendChild(link);
+          });
+        };
+
+        grid.innerHTML = "";
+        appendPhotos(usable.slice(0, INITIAL_PHOTOS));
+        shown = Math.min(INITIAL_PHOTOS, usable.length);
+        grid.hidden = false;
+
+        let moreBtn = document.getElementById("pastPhotosMore");
+        if (!moreBtn) {
+          moreBtn = document.createElement("button");
+          moreBtn.type = "button";
+          moreBtn.id = "pastPhotosMore";
+          moreBtn.className = "btn btn-secondary past-photos-more";
+          moreBtn.textContent = "Show more";
+          grid.insertAdjacentElement("afterend", moreBtn);
+        }
+        const updateMore = () => {
+          if (shown >= usable.length) {
+            moreBtn.hidden = true;
+          } else {
+            moreBtn.hidden = false;
+            moreBtn.textContent = "Show more (" + (usable.length - shown) + ")";
+          }
+        };
+        moreBtn.onclick = () => {
+          appendPhotos(usable.slice(shown));
+          shown = usable.length;
+          updateMore();
+        };
+        updateMore();
+      } catch (err) {
+        console.error("Error loading past performance photos:", err);
+        hideGrid();
+      }
+    }
+
+    function openPastLightbox(url, name) {
+      const box = document.getElementById("pastLightbox");
+      const img = document.getElementById("pastLightboxImg");
+      if (!box || !img) return;
+      img.src = url;
+      img.alt = name || "Past performance photo";
+      box.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePastLightbox() {
+      const box = document.getElementById("pastLightbox");
+      const img = document.getElementById("pastLightboxImg");
+      if (img) img.removeAttribute("src");
+      if (box) box.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    function setupPastLightbox() {
+      const box = document.getElementById("pastLightbox");
+      const closeBtn = document.getElementById("pastLightboxClose");
+      if (closeBtn) closeBtn.addEventListener("click", closePastLightbox);
+      if (box) {
+        box.addEventListener("click", event => {
+          if (event.target === box) closePastLightbox();
+        });
+      }
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closePastLightbox();
+      });
+    }
+
+
+    function setupSiteNav() {
+      const header = document.querySelector("header");
+      const toggle = document.getElementById("navToggle");
+      const nav = document.getElementById("siteNav");
+      if (!header || !toggle || !nav) return;
+
+      const closeMenu = () => {
+        header.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+        document.body.style.overflow = "";
+      };
+      const openMenu = () => {
+        header.classList.add("is-open");
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-label", "Close menu");
+        document.body.style.overflow = "hidden";
+      };
+
+      toggle.addEventListener("click", () => {
+        if (header.classList.contains("is-open")) closeMenu();
+        else openMenu();
+      });
+      nav.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => closeMenu());
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeMenu();
+      });
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+      }, { passive: true });
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+
+      const sectionIds = ["about", "schedule", "past-events", "info", "contact"];
+      const links = [...nav.querySelectorAll("a[href^='#']")];
+      const setActive = (id) => {
+        links.forEach(link => {
+          const href = link.getAttribute("href") || "";
+          link.classList.toggle("is-active", href === "#" + id);
+        });
+      };
+      const clearActive = () => links.forEach(link => link.classList.remove("is-active"));
+      const observer = new IntersectionObserver((entries) => {
+        if (window.scrollY < 120) { clearActive(); return; }
+        const visible = entries
+          .filter(e => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0] && visible[0].target.id) setActive(visible[0].target.id);
+      }, { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] });
+      window.addEventListener("scroll", () => {
+        if (window.scrollY < 120) clearActive();
+      }, { passive: true });
+      sectionIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
+
+    function unfoldIcs(text) {
+      return String(text || "").replace(/\r\n /g, "").replace(/\n /g, "").replace(/\r /g, "");
+    }
+
+    function icsTime(raw, params) {
+      if (!raw) return null;
+      if (params && /VALUE=DATE/i.test(params)) {
+        const y = raw.slice(0, 4), m = raw.slice(4, 6), d = raw.slice(6, 8);
+        return new Date(Number(y), Number(m) - 1, Number(d), 23, 59, 59);
+      }
+      const m = raw.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z)?$/);
+      if (!m) return null;
+      if (m[7] === "Z") return new Date(Date.UTC(+m[1], +m[2]-1, +m[3], +m[4], +m[5], +m[6]));
+      return new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5], +m[6]);
+    }
+
+    function parseIcsEvents(text) {
+      const blocks = unfoldIcs(text).split(/BEGIN:VEVENT/);
+      const events = [];
+      for (let i = 1; i < blocks.length; i++) {
+        const block = blocks[i].split(/END:VEVENT/)[0];
+        const get = (name) => {
+          const re = new RegExp("(?:^|\\n)" + name + "([^:]*):([^\\n]+)");
+          const match = block.match(re);
+          return match ? { params: match[1], value: match[2].trim() } : null;
+        };
+        const start = get("DTSTART");
+        const end = get("DTEND") || start;
+        const summary = get("SUMMARY");
+        const location = get("LOCATION");
+        const description = get("DESCRIPTION");
+        const status = (get("STATUS") || {}).value || "CONFIRMED";
+        if (status.toUpperCase() === "CANCELLED") continue;
+        const startDate = icsTime(start && start.value, start && start.params);
+        const endDate = icsTime(end && end.value, end && end.params) || startDate;
+        if (!startDate) continue;
+        events.push({
+          title: (summary && summary.value || "Event").replace(/\\,/g, ",").replace(/\\n/g, " "),
+          location: location ? location.value.replace(/\\,/g, ",").replace(/\\n/g, " ") : "",
+          description: description ? description.value.replace(/\\,/g, ",").replace(/\\n/g, " ").replace(/\\;/g, ";") : "",
+          start: startDate,
+          end: endDate,
+          allDay: !!(start && start.params && /VALUE=DATE/i.test(start.params))
+        });
+      }
+      events.sort((a, b) => a.start - b.start);
+      return events;
+    }
+
+    function formatEventWhen(ev) {
+      const optsDate = { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" };
+      const optsTime = { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" };
+      if (ev.allDay) return ev.start.toLocaleDateString("en-US", optsDate);
+      const day = ev.start.toLocaleDateString("en-US", optsDate);
+      const startT = ev.start.toLocaleTimeString("en-US", optsTime);
+      const endT = ev.end.toLocaleTimeString("en-US", optsTime);
+      return day + " · " + startT + " – " + endT;
+    }
+
+    function renderUpcomingEvents(events) {
+      const list = document.getElementById("upcomingEvents");
+      const empty = document.getElementById("eventsEmpty");
+      const details = document.getElementById("calendarDetails");
+      if (!list) return;
+      const now = new Date();
+      const upcoming = events.filter(ev => ev.end >= now);
+      list.innerHTML = "";
+      if (!upcoming.length) {
+        list.hidden = true;
+        if (empty) empty.hidden = false;
+        if (details && !details.open) details.open = false;
+        return;
+      }
+      if (empty) empty.hidden = true;
+      list.hidden = false;
+      const tzFmt = { timeZone: "America/New_York" };
+      upcoming.forEach(ev => {
+        const card = document.createElement("article");
+        card.className = "event-card";
+        const mon = ev.start.toLocaleDateString("en-US", Object.assign({ month: "short" }, tzFmt));
+        const day = ev.start.toLocaleDateString("en-US", Object.assign({ day: "numeric" }, tzFmt));
+        const wkd = ev.start.toLocaleDateString("en-US", Object.assign({ weekday: "short" }, tzFmt));
+        const desc = ev.description && ev.description.length > 180 ? ev.description.slice(0, 177) + "…" : ev.description;
+        card.innerHTML =
+          '<div class="event-date" aria-hidden="true"><span class="mon">' + escapeHtml(mon) + '</span><span class="day">' + escapeHtml(day) + '</span><span class="wkd">' + escapeHtml(wkd) + '</span></div>' +
+          '<div><h3 class="event-title">' + escapeHtml(ev.title) + '</h3>' +
+          '<p class="event-meta">' + escapeHtml(formatEventWhen(ev)) + '</p>' +
+          (ev.location ? '<p class="event-meta">' + escapeHtml(ev.location) + '</p>' : '') +
+          (desc ? '<p class="event-desc">' + escapeHtml(desc) + '</p>' : '') +
+          '</div>';
+        list.appendChild(card);
+      });
+      updateEventJsonLd(upcoming);
+    }
+
+    function updateEventJsonLd(events) {
+      const node = document.getElementById("jsonld");
+      if (!node) return;
+      let data;
+      try { data = JSON.parse(node.textContent); } catch (e) { return; }
+      const graph = (data["@graph"] || [data]).filter(item => item["@type"] !== "Event");
+      events.forEach(ev => {
+        const item = {
+          "@type": "Event",
+          "name": ev.title,
+          "startDate": ev.start.toISOString(),
+          "endDate": ev.end.toISOString(),
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "organizer": { "@type": "Organization", "name": "The Howdy Boot Line-Dancers", "url": "https://www.howdyboot.com/" }
+        };
+        if (ev.location) item.location = { "@type": "Place", "name": ev.location, "address": ev.location };
+        if (ev.description) item.description = ev.description;
+        graph.push(item);
+      });
+      data["@graph"] = graph;
+      node.textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function loadUpcomingEvents() {
+      const empty = document.getElementById("eventsEmpty");
+      const details = document.getElementById("calendarDetails");
+      try {
+        const res = await fetch(cacheBust(CAL_ICS_URL));
+        if (!res.ok) throw new Error("ics " + res.status);
+        const text = await res.text();
+        if (!/BEGIN:VCALENDAR/i.test(text)) throw new Error("not ics");
+        renderUpcomingEvents(parseIcsEvents(text));
+      } catch (err) {
+        console.warn("Upcoming events list unavailable, showing the calendar instead.", err);
+        if (empty) {
+          empty.hidden = false;
+          empty.textContent = "Open the calendar below to see scheduled performances. Past dates are listed there until they roll off.";
+        }
+        if (details) details.open = true;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      hideEmptyContent();
+      loadEmbeds();
+      Promise.resolve(loadSheetContent()).then(() => hideEmptyContent());
+      loadUpcomingEvents();
+      loadPastPhotos();
+      setupPastLightbox();
+      setupSiteNav();
+    });
+  </script>
+</body>
+</html>

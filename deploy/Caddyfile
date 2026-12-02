@@ -9,6 +9,13 @@
 	handle /api/past-videos* {
 		reverse_proxy past-photos:8081
 	}
+	handle /api/upcoming-events.ics {
+		rewrite * /calendar/ical/453b90c61605e8533f9997458c308e04805aeb36294e4fbe58824119e2eaaba7@group.calendar.google.com/public/basic.ics
+		reverse_proxy https://calendar.google.com {
+			header_up Host calendar.google.com
+			header_down -Set-Cookie
+		}
+	}
 	handle {
 		root * /site/current
 		file_server
