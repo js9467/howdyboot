@@ -1079,6 +1079,7 @@
       const raw = (value || "").trim();
       if (!raw) return "";
       if (/^https?:\/\//i.test(raw) && /googleusercontent\.com/i.test(raw)) return raw;
+      if (/^\/api\/past-photos\//i.test(raw)) return raw;
       const id = extractDriveId(raw);
       if (id) return "https://lh3.googleusercontent.com/d/" + id + "=w1600";
       if (/^https?:\/\//i.test(raw)) return raw;
