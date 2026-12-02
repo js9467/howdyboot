@@ -18,7 +18,7 @@ services:
   past-photos:
     build:
       context: /opt/howdyboot/api
-    image: howdyboot-past-photos:2
+    image: howdyboot-past-photos:3
     restart: unless-stopped
     environment:
       DRIVE_FOLDER_ID: "1GdLUebeSSHBWxoYlkQOBHtcjxC7wVObC"
@@ -27,8 +27,8 @@ services:
     volumes:
       - /opt/howdyboot/secrets:/secrets:ro
       - /opt/howdyboot/photo-cache:/var/cache/howdyboot-photos
-    mem_limit: 256m
-    cpus: 0.5
+    mem_limit: 1024m
+    cpus: 1.0
     networks:
       - edge
     logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}

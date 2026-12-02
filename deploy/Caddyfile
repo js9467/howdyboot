@@ -6,6 +6,9 @@
 	handle /api/past-photos* {
 		reverse_proxy past-photos:8081
 	}
+	handle /api/past-videos* {
+		reverse_proxy past-photos:8081
+	}
 	handle {
 		root * /site/current
 		file_server

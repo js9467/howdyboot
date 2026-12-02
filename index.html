@@ -631,6 +631,38 @@
       }
     }
 
+
+    .past-videos-block {
+      margin-top: 1.6rem;
+    }
+    .past-videos-block[hidden] { display: none; }
+    .past-videos-heading {
+      font-family: "Baloo 2", "Nunito", system-ui, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin: 0 0 0.7rem;
+    }
+    .past-video-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    .past-video-grid video {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #2a1c22;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+    }
+    @media (min-width: 700px) {
+      .past-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    }
+
     .past-lightbox {
       position: fixed;
       inset: 0;
@@ -793,6 +825,10 @@
       <div class="card">
         <div id="pastIntro" class="past-intro" data-content-key="past_intro" data-content-attr="rich-text"></div>
         <div id="pastPhotos" class="past-photo-grid" hidden></div>
+        <div id="pastVideosBlock" class="past-videos-block" hidden>
+          <h3 class="past-videos-heading">Videos</h3>
+          <div id="pastVideos" class="past-video-grid"></div>
+        </div>
       </div>
     </section>
 
@@ -1222,10 +1258,11 @@
 
     async function loadDrivePastPhotos(seen) {
       const photos = [];
-      if (!PAST_PHOTOS_API) return photos;
+      const videos = [];
+      if (!PAST_PHOTOS_API) return { photos: photos, videos: videos };
       try {
         const res = await fetch(PAST_PHOTOS_API, { cache: "no-store" });
-        if (!res.ok) return photos;
+        if (!res.ok) return { photos: photos, videos: videos };
         const data = await res.json();
         const list = Array.isArray(data) ? data : (data && data.photos) || [];
         list.forEach(photo => {
@@ -1237,10 +1274,45 @@
             caption: ""
           });
         });
+        (data && data.videos ? data.videos : []).forEach(video => {
+          const url = video.url || (video.id ? "/api/past-videos/" + encodeURIComponent(video.id) : "");
+          if (!url) return;
+          videos.push({
+            url: url,
+            posterUrl: video.posterUrl || "",
+            id: video.id || ""
+          });
+        });
       } catch (err) {
         console.error("Error loading Drive past performance photos:", err);
       }
-      return photos;
+      return { photos: photos, videos: videos };
+    }
+
+
+    function renderPastVideos(videos) {
+      const block = document.getElementById("pastVideosBlock");
+      const grid = document.getElementById("pastVideos");
+      if (!block || !grid) return;
+      grid.innerHTML = "";
+      if (!videos || !videos.length) {
+        block.hidden = true;
+        return;
+      }
+      videos.forEach(video => {
+        const el = document.createElement("video");
+        el.controls = true;
+        el.preload = "none";
+        el.playsInline = true;
+        el.setAttribute("playsinline", "");
+        el.setAttribute("webkit-playsinline", "");
+        el.setAttribute("controlslist", "nodownload");
+        if (video.posterUrl) el.poster = video.posterUrl;
+        el.src = video.url;
+        el.setAttribute("aria-label", "Past performance video");
+        grid.appendChild(el);
+      });
+      block.hidden = false;
     }
 
     async function loadPastPhotos() {
@@ -1257,7 +1329,8 @@
       try {
         const fromSheet = await loadSheetPastPhotos();
         const fromDrive = await loadDrivePastPhotos(fromSheet.seen);
-        const usable = fromSheet.photos.concat(fromDrive);
+        const usable = fromSheet.photos.concat(fromDrive.photos || fromDrive);
+        renderPastVideos(fromDrive.videos || []);
         if (!usable.length) {
           hideGrid();
           return;

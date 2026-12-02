@@ -129,7 +129,9 @@ class HandlerTests(unittest.TestCase):
         }
         with pp._cache["lock"]:
             pp._cache["photos"] = [photo]
+            pp._cache["videos"] = []
             pp._cache["ids"] = {self.fid: photo}
+            pp._cache["video_ids"] = {}
             pp._cache["expires"] = time.time() + 60
 
         def fetcher(file_id):
@@ -153,7 +155,9 @@ class HandlerTests(unittest.TestCase):
         pp.PHOTO_CACHE_DIR = self.prev_dir
         with pp._cache["lock"]:
             pp._cache["photos"] = []
+            pp._cache["videos"] = []
             pp._cache["ids"] = {}
+            pp._cache["video_ids"] = {}
             pp._cache["expires"] = 0
         self.tmp.cleanup()
 
@@ -166,6 +170,7 @@ class HandlerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         data = json.loads(body)
         self.assertEqual(len(data["photos"]), 1)
+        self.assertEqual(data.get("videos"), [])
         photo = data["photos"][0]
         self.assertTrue(photo["thumbUrl"].endswith("?size=thumb"))
         self.assertTrue(photo["largeUrl"].endswith("?size=large"))
@@ -199,6 +204,159 @@ class HandlerTests(unittest.TestCase):
         data = json.loads(body)
         self.assertTrue(data["ok"])
         self.assertEqual(headers.get("Cache-Control"), "no-store")
+
+
+
+def make_hevc_mov(path: Path, seconds: float = 1.0) -> None:
+    cmd = [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-f", "lavfi", "-i", f"testsrc=duration={seconds}:size=640x360:rate=15",
+        "-f", "lavfi", "-i", f"sine=frequency=440:duration={seconds}",
+        "-c:v", "libx265", "-crf", "32", "-tag:v", "hvc1", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "64k", "-shortest",
+        str(path),
+    ]
+    proc = __import__("subprocess").run(cmd, check=False, capture_output=True)
+    if proc.returncode != 0 or not path.is_file():
+        raise unittest.SkipTest("ffmpeg/libx265 not available to generate a test MOV")
+
+
+class VideoTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.prev = pp.PHOTO_CACHE_DIR
+        pp.PHOTO_CACHE_DIR = Path(self.tmp.name)
+        self.prev_max = pp.MAX_VIDEO_BYTES
+        self.fid = "testvideo01ab"
+        self.mtime = "2026-12-02T18:00:00Z"
+
+    def tearDown(self):
+        pp.PHOTO_CACHE_DIR = self.prev
+        pp.MAX_VIDEO_BYTES = self.prev_max
+        self.tmp.cleanup()
+
+    def test_not_listed_until_artifacts_exist(self):
+        video = {"id": self.fid, "name": "clip.MOV", "mimeType": "video/quicktime", "modifiedTime": self.mtime, "size": 12}
+        self.assertFalse(pp.video_artifacts_ready(video))
+
+    def test_too_large_is_rejected(self):
+        pp.MAX_VIDEO_BYTES = 1000
+        video = {"id": self.fid, "name": "huge.mov", "mimeType": "video/quicktime", "modifiedTime": self.mtime, "size": 5000}
+        with self.assertRaises(pp.VideoTooLarge):
+            pp.transcode_video(video, downloader=lambda *a, **k: (_ for _ in ()).throw(pp.VideoTooLarge(5000)))
+
+    def test_transcode_hevc_to_h264_mp4_and_poster(self):
+        src = Path(self.tmp.name) / "in.mov"
+        try:
+            make_hevc_mov(src, 1.0)
+        except unittest.SkipTest:
+            raise
+        def downloader(file_id, dest, max_bytes):
+            dest.write_bytes(src.read_bytes())
+            return dest.stat().st_size
+        video = {"id": self.fid, "name": "clip.MOV", "mimeType": "video/quicktime", "modifiedTime": self.mtime, "size": src.stat().st_size}
+        mp4, poster = pp.transcode_video(video, downloader=downloader)
+        self.assertTrue(mp4.is_file())
+        self.assertTrue(poster.is_file())
+        self.assertGreater(mp4.stat().st_size, 0)
+        im = Image.open(poster)
+        self.assertEqual(im.format, "JPEG")
+        probe = __import__("subprocess").run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_name,height", "-of", "csv=p=0", str(mp4)],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(probe.returncode, 0, probe.stderr)
+        self.assertIn("h264", probe.stdout)
+        height = int(probe.stdout.strip().split(",")[-1])
+        self.assertLessEqual(height, 720)
+        # Cache hit should not call the downloader again
+        calls = []
+        def boom(file_id, dest, max_bytes):
+            calls.append(file_id)
+            raise AssertionError("should use cache")
+        again, poster2 = pp.transcode_video(video, downloader=boom)
+        self.assertEqual(again, mp4)
+        self.assertEqual(calls, [])
+
+
+class VideoHandlerTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.prev_dir = pp.PHOTO_CACHE_DIR
+        pp.PHOTO_CACHE_DIR = Path(self.tmp.name)
+        self.prev_configured = pp.CLIENT.configured
+        pp.CLIENT.configured = lambda: True  # type: ignore
+        self.fid = "testvideo01ab"
+        self.mtime = "2026-12-02T18:00:00Z"
+        src = Path(self.tmp.name) / "in.mov"
+        make_hevc_mov(src, 1.0)
+        def downloader(file_id, dest, max_bytes):
+            dest.write_bytes(src.read_bytes())
+            return dest.stat().st_size
+        video = {"id": self.fid, "name": "clip.MOV", "mimeType": "video/quicktime", "modifiedTime": self.mtime, "size": src.stat().st_size}
+        pp.transcode_video(video, downloader=downloader)
+        item = pp._decorate_video(video)
+        with pp._cache["lock"]:
+            pp._cache["photos"] = []
+            pp._cache["videos"] = [item]
+            pp._cache["ids"] = {}
+            pp._cache["video_ids"] = {self.fid: item}
+            pp._cache["expires"] = time.time() + 60
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), pp.Handler)
+        self.port = self.server.server_address[1]
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        self.base = f"http://127.0.0.1:{self.port}"
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        pp.CLIENT.configured = self.prev_configured
+        pp.PHOTO_CACHE_DIR = self.prev_dir
+        with pp._cache["lock"]:
+            pp._cache["photos"] = []
+            pp._cache["videos"] = []
+            pp._cache["ids"] = {}
+            pp._cache["video_ids"] = {}
+            pp._cache["expires"] = 0
+        self.tmp.cleanup()
+
+    def test_list_includes_ready_video_urls(self):
+        with urllib.request.urlopen(self.base + "/api/past-photos", timeout=10) as resp:
+            data = json.loads(resp.read())
+        self.assertEqual(len(data["videos"]), 1)
+        video = data["videos"][0]
+        self.assertTrue(video["url"].endswith("/api/past-videos/" + self.fid))
+        self.assertTrue(video["posterUrl"].endswith("?size=poster"))
+
+    def test_unready_video_is_omitted(self):
+        with pp._cache["lock"]:
+            pp._cache["videos"] = []
+            pp._cache["video_ids"] = {}
+        with urllib.request.urlopen(self.base + "/api/past-photos", timeout=10) as resp:
+            data = json.loads(resp.read())
+        self.assertEqual(data["videos"], [])
+
+    def test_mp4_has_range_support_and_long_cache(self):
+        req = urllib.request.Request(self.base + f"/api/past-videos/{self.fid}", headers={"Range": "bytes=0-1023"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            body = resp.read()
+            headers = dict(resp.headers)
+            status = resp.status
+        self.assertEqual(status, 206)
+        self.assertEqual(len(body), 1024)
+        self.assertEqual(headers.get("Content-Type"), "video/mp4")
+        self.assertTrue((headers.get("Content-Range") or "").startswith("bytes 0-1023/"))
+        self.assertEqual(headers.get("Accept-Ranges"), "bytes")
+        self.assertIn("max-age=604800", headers.get("Cache-Control") or "")
+
+    def test_poster_is_jpeg(self):
+        with urllib.request.urlopen(self.base + f"/api/past-videos/{self.fid}?size=poster", timeout=10) as resp:
+            body = resp.read()
+            headers = dict(resp.headers)
+        self.assertEqual(headers.get("Content-Type"), "image/jpeg")
+        im = Image.open(io.BytesIO(body))
+        self.assertEqual(im.format, "JPEG")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 FROM python:3.13-alpine
-RUN apk add --no-cache openssl libjpeg-turbo zlib libwebp tiff \
+RUN apk add --no-cache openssl libjpeg-turbo zlib libwebp tiff ffmpeg \
     && pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir "pillow>=11,<15"
 WORKDIR /app
