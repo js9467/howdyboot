@@ -5,6 +5,10 @@
   <title>The Howdy Boot Line-Dancers</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
   <!-- Friendly fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 
@@ -79,17 +83,18 @@
     }
 
     .brand-logo {
-      border-radius: 28px;
+      border-radius: 16px;
       background: linear-gradient(135deg, #fff 0%, #fffaf7 100%);
-      box-shadow: 0 10px 36px rgba(233, 90, 142, 0.2);
-      padding: 0.8rem;
+      box-shadow: 0 6px 20px rgba(233, 90, 142, 0.18);
+      padding: 0.35rem;
       transition: all 0.2s ease;
     }
 
     .brand-logo img {
       display: block;
-      height: 200px;   /* bold, statement-making logo */
+      height: 96px;
       width: auto;
+      max-width: 100%;
       transition: transform 0.2s ease;
     }
 
@@ -137,7 +142,8 @@
       }
 
       .brand-logo img {
-        height: 140px;
+        height: 64px;
+        max-width: min(280px, 82vw);
       }
 
       .nav-links {
@@ -642,7 +648,7 @@
         <!-- Logo only, no redundant text -->
         <a href="#top" class="brand-logo-link" aria-label="The Howdy Boot Line-Dancers">
           <div class="brand-logo">
-            <img src="images/howdy-boot-logo.png" alt="The Howdy Boot Line-Dancers logo" />
+            <img src="images/howdy-boot-logo.jpg?v=20261202" alt="The Howdy Boot Line-Dancers logo" width="236" height="96" />
           </div>
         </a>
       </div>
