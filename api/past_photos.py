@@ -72,8 +72,11 @@ def load_service_account_path() -> Path | None:
         ]
     )
     for path in candidates:
-        if path.is_file():
-            return path
+        try:
+            if path.is_file():
+                return path
+        except OSError:
+            continue
     return None
 
 
