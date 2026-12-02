@@ -1,0 +1,36 @@
+name: howdyboot
+services:
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+    volumes:
+      - /opt/howdyboot:/site:ro
+      - /opt/howdyboot/Caddyfile:/etc/caddy/Caddyfile:ro
+    mem_limit: 48m
+    cpus: 0.25
+    depends_on:
+      - past-photos
+    networks:
+      edge:
+        aliases: [howdyboot-web]
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+  past-photos:
+    build:
+      context: /opt/howdyboot/api
+    image: howdyboot-past-photos:1
+    restart: unless-stopped
+    environment:
+      DRIVE_FOLDER_ID: "1GdLUebeSSHBWxoYlkQOBHtcjxC7wVObC"
+      SECRETS_DIR: /secrets
+    volumes:
+      - /opt/howdyboot/secrets:/secrets:ro
+    mem_limit: 64m
+    cpus: 0.25
+    networks:
+      - edge
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+networks:
+  edge:
+    external: true
+    name: blackbook_edge

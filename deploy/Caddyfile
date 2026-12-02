@@ -1,0 +1,13 @@
+{
+	admin off
+}
+:8080 {
+	encode zstd gzip
+	handle /api/past-photos* {
+		reverse_proxy past-photos:8081
+	}
+	handle {
+		root * /site/current
+		file_server
+	}
+}

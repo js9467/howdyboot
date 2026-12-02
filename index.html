@@ -510,6 +510,95 @@
       border: 1px solid rgba(0,0,0,0.08);
       box-shadow: 0 10px 18px rgba(0,0,0,0.08);
     }
+
+    .past-intro {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .past-intro p {
+      margin: 0;
+      color: var(--text);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .past-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.7rem;
+      margin-top: 1.5rem;
+    }
+
+    .past-photo-grid[hidden] {
+      display: none;
+    }
+
+    .past-photo-grid a {
+      display: block;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #fff;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+      text-decoration: none;
+    }
+
+    .past-photo-grid a:hover {
+      text-decoration: none;
+      box-shadow: 0 10px 20px rgba(233, 90, 142, 0.16);
+    }
+
+    .past-photo-grid img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .past-photo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+
+    .past-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(30, 18, 24, 0.84);
+      padding: 1.25rem;
+    }
+
+    .past-lightbox[hidden] {
+      display: none;
+    }
+
+    .past-lightbox img {
+      max-width: min(1080px, 100%);
+      max-height: calc(100vh - 2.5rem);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+    }
+
+    .past-lightbox-close {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.9rem;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
   </style>
 </head>
 
@@ -527,7 +616,7 @@
       <nav class="nav-links">
         <a href="#about">About</a>
         <a href="#schedule">Upcoming Events</a>
-        <a href="#past-events">Past Events</a>
+        <a href="#past-events">Past Performances</a>
         
         <a href="#info">Notes from DD</a>
         <a href="#contact">Contact</a>
@@ -629,23 +718,25 @@
       </div>
     </section>
 
-    <!-- PAST EVENTS -->
+    <!-- PAST PERFORMANCES -->
     <section id="past-events">
-      <h2 class="section-heading"></h2>
-      <p class="section-subtitle">
-       
-      </p>
+      <h2 class="section-heading" data-content-key="past_title">Past Performances</h2>
 
       <div class="card">
-        <p>
-       Past Events
-        </p>
-        <div id="pastEventsList" class="past-events-grid"></div>
-        <div class="small-note" id="pastEventsNote">
-          Past event highlights will appear here once the sheet is updated.
+        <div id="pastIntro" class="past-intro" data-content-key="past_intro" data-content-attr="rich-text">
+          <p>The Howdy Boot Line-Dancers have kicked up their boots at <strong>13 shows and counting!</strong> With line dances, silly jokes, and a chair dance the audience can join, our young dancers bring “Kids Kicking With Kindness” to life.</p>
+          <p>We’ve performed at Calyx Living of Wakefield, Brookdale Wake Forest, The Lodge at Wake Forest, Cadence at Wake Forest, The Willows at Raleigh, and Oaks Retirement Resort of Raleigh. We’ve loved seeing familiar faces on return visits to a couple of these communities.</p>
+          <p>We’ve also danced at the <strong>Wake Forest Cares Holiday Kickoff</strong> in downtown Wake Forest two years in a row.</p>
+          <p>Enjoy a few of our favorite moments in the photos below!</p>
         </div>
+        <div id="pastPhotos" class="past-photo-grid" hidden></div>
       </div>
     </section>
+
+    <div id="pastLightbox" class="past-lightbox" hidden>
+      <button type="button" class="past-lightbox-close" id="pastLightboxClose" aria-label="Close photo">&times;</button>
+      <img id="pastLightboxImg" alt="Past performance photo" />
+    </div>
 
   
 
@@ -746,10 +837,9 @@
     const DOC_BASE_URL =
       "https://docs.google.com/document/d/e/2PACX-1vSNt_ilcXbHngA8w2L-T0JfaXIp5daI2EERM9YTFvM5x99z2mPXed7bci2X0aZsViCZAhACFt2rN7cj/pub?embedded=true";
 
-    // Past events tab (headers: title,date,description,photo_urls,album_url)
-    // photo_urls should use direct image links (googleusercontent.com) separated with |
-    const PAST_EVENTS_CSV_URL =
-      "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEzDs7LVp6yxuIwme97jEC9akDHKNlmaiH3fmyWMkqlay-CjDa84ElNe0QPUD1LVmuBm4hHGGGlnnF/pub?gid=0&single=true&output=csv";
+    // Same-origin API that lists images from the shared Google Drive folder
+    // "Howdy Boot – Past Performances photos" (including subfolders).
+    const PAST_PHOTOS_API = "/api/past-photos";
 
     // Calendar in agenda/schedule mode instead of month
     const CAL_BASE_URL =
@@ -832,6 +922,8 @@
               el.appendChild(img);
             });
             el.style.display = urls.length ? "grid" : "none";
+          } else if (attr === "rich-text") {
+            el.innerHTML = renderRichText(value);
           } else {
             el.innerHTML = value;
           }
@@ -839,6 +931,26 @@
       } catch (err) {
         console.error("Error loading sheet content:", err);
       }
+    }
+
+    function escapeHtml(value) {
+      return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderRichText(value) {
+      const trimmed = (value || "").trim();
+      if (!trimmed) return "";
+      if (/<[a-z][\s\S]*>/i.test(trimmed)) return trimmed;
+      return trimmed
+        .split(/\n\s*\n/)
+        .map(part => part.trim())
+        .filter(Boolean)
+        .map(part => "<p>" + escapeHtml(part).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>") + "</p>")
+        .join("");
     }
 
     function parseCsv(text) {
@@ -881,111 +993,92 @@
       return rows;
     }
 
-    async function loadPastEvents() {
-      if (!PAST_EVENTS_CSV_URL) return;
+    async function loadPastPhotos() {
+      const grid = document.getElementById("pastPhotos");
+      if (!grid || !PAST_PHOTOS_API) return;
+
+      const hideGrid = () => {
+        grid.innerHTML = "";
+        grid.hidden = true;
+      };
 
       try {
-        const res = await fetch(PAST_EVENTS_CSV_URL);
-        if (!res.ok) throw new Error("Failed to fetch past events");
-        const csvText = await res.text();
-        const rows = parseCsv(csvText).filter(row => row.some(cell => cell.trim()));
-        if (!rows.length) return;
-
-        const [headers, ...dataRows] = rows;
-        const normalized = headers.map(header => header.trim().toLowerCase());
-
-        const list = document.getElementById("pastEventsList");
-        const note = document.getElementById("pastEventsNote");
-        if (!list) return;
-
-        // Convert rows to records and parse dates
-        const events = dataRows.map(row => {
-          const record = {};
-          normalized.forEach((key, index) => {
-            record[key] = (row[index] || "").trim();
-          });
-          return record;
-        }).filter(record => record.title);
-
-        // Sort by date (newest first)
-        events.sort((a, b) => {
-          const dateA = new Date(a.date || "1900-01-01");
-          const dateB = new Date(b.date || "1900-01-01");
-          return dateB - dateA; // Descending order
-        });
-
-        list.innerHTML = "";
-        let rendered = 0;
-
-        events.forEach(record => {
-          const card = document.createElement("div");
-          card.className = "past-event-card";
-
-          const header = document.createElement("div");
-          header.className = "past-event-header";
-
-          const title = document.createElement("h3");
-          title.className = "past-event-title";
-          title.textContent = record.title;
-
-          const date = document.createElement("span");
-          date.className = "past-event-date";
-          date.textContent = record.date || "Recent event";
-
-          header.append(title, date);
-
-          const description = document.createElement("p");
-          description.className = "past-event-description";
-          description.textContent = record.description || "";
-
-          const gallery = document.createElement("div");
-          gallery.className = "event-gallery";
-          const photoUrls = (record.photo_urls || "")
-            .split("|")
-            .map(url => url.trim())
-            .filter(Boolean);
-
-          photoUrls.forEach(url => {
-            const img = document.createElement("img");
-            img.src = url;
-            img.alt = `${record.title} photo`;
-            img.loading = "lazy";
-            gallery.appendChild(img);
-          });
-
-          const actions = document.createElement("div");
-          actions.className = "past-event-actions";
-          if (record.album_url) {
-            const link = document.createElement("a");
-            link.href = record.album_url;
-            link.target = "_blank";
-            link.rel = "noopener";
-            link.className = "btn btn-secondary";
-            link.textContent = "View the full gallery";
-            actions.appendChild(link);
-          }
-
-          card.append(header);
-          if (record.description) card.appendChild(description);
-          if (photoUrls.length) card.appendChild(gallery);
-          if (actions.childElementCount) card.appendChild(actions);
-
-          list.appendChild(card);
-          rendered += 1;
-        });
-
-        if (note) {
-          note.style.display = rendered ? "none" : "block";
+        const res = await fetch(PAST_PHOTOS_API, { cache: "no-store" });
+        if (!res.ok) {
+          hideGrid();
+          return;
         }
+        const data = await res.json();
+        const photos = Array.isArray(data) ? data : (data && data.photos) || [];
+        const usable = photos.filter(photo => photo && (photo.url || photo.id));
+        if (!usable.length) {
+          hideGrid();
+          return;
+        }
+
+        grid.innerHTML = "";
+        usable.forEach((photo, index) => {
+          const url = photo.url || (PAST_PHOTOS_API + "/" + encodeURIComponent(photo.id));
+          const link = document.createElement("a");
+          link.href = url;
+          const name = photo.name || "Past performance photo";
+          link.setAttribute("aria-label", "View " + name);
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = name;
+          img.loading = "lazy";
+          img.decoding = "async";
+          link.addEventListener("click", event => {
+            event.preventDefault();
+            openPastLightbox(url, name, index, usable);
+          });
+          link.appendChild(img);
+          grid.appendChild(link);
+        });
+        grid.hidden = false;
       } catch (err) {
-        console.error("Error loading past events:", err);
+        console.error("Error loading past performance photos:", err);
+        hideGrid();
       }
+    }
+
+    function openPastLightbox(url, name) {
+      const box = document.getElementById("pastLightbox");
+      const img = document.getElementById("pastLightboxImg");
+      if (!box || !img) return;
+      img.src = url;
+      img.alt = name || "Past performance photo";
+      box.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePastLightbox() {
+      const box = document.getElementById("pastLightbox");
+      const img = document.getElementById("pastLightboxImg");
+      if (img) img.removeAttribute("src");
+      if (box) box.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    function setupPastLightbox() {
+      const box = document.getElementById("pastLightbox");
+      const closeBtn = document.getElementById("pastLightboxClose");
+      if (closeBtn) closeBtn.addEventListener("click", closePastLightbox);
+      if (box) {
+        box.addEventListener("click", event => {
+          if (event.target === box) closePastLightbox();
+        });
+      }
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closePastLightbox();
+      });
     }
 
     document.addEventListener("DOMContentLoaded", () => {
       loadEmbeds();       // Hook up Google Doc + Calendar + Form
       loadSheetContent(); // Pull all editable text from the Sheet
-      loadPastEvents();   // Build past events mini galleries
+      loadPastPhotos();   // Drive folder photo grid (hidden when empty)
+      setupPastLightbox();
     });
   </script>
 </body>
